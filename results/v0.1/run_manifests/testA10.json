@@ -1,0 +1,255 @@
+{
+  "run": "testA10",
+  "model_version": "0.1.0",
+  "created_utc": "2026-10-27T00:14:49+00:00",
+  "spec": {
+    "description": "Back-test A: launch April 1, 2010 (Census 2010); scored against Census 2020 counts.",
+    "launch": {
+      "series": "int2000",
+      "date": "2010-04-01"
+    },
+    "steps": 2,
+    "history": [
+      {
+        "series": "int2000",
+        "date": "2000-04-01"
+      },
+      {
+        "series": "int2000",
+        "date": "2005-07-01"
+      }
+    ],
+    "migration_windows": [
+      {
+        "id": "w00_05",
+        "start": {
+          "series": "int2000",
+          "date": "2000-07-01"
+        },
+        "end": {
+          "series": "int2000",
+          "date": "2005-07-01"
+        },
+        "life_table": "us2010"
+      },
+      {
+        "id": "w05_10",
+        "start": {
+          "series": "int2000",
+          "date": "2005-07-01"
+        },
+        "end": {
+          "series": "int2000",
+          "date": "2010-04-01"
+        },
+        "life_table": "us2010"
+      }
+    ],
+    "migration_weights": {
+      "w00_05": 0.5,
+      "w05_10": 0.5
+    },
+    "projection_life_table": "us2010",
+    "fertility": {
+      "asfr_year": 2009,
+      "index": {
+        "births_series": "v2009",
+        "years": [
+          2005,
+          2009
+        ],
+        "pop_series": "int2000"
+      }
+    },
+    "households": {
+      "base": "sf1_2010"
+    },
+    "vacancy": "sf1_2010",
+    "supply": {
+      "base_hu": {
+        "series": "census2010",
+        "date": "2010-04-01"
+      },
+      "realization": {
+        "start": {
+          "series": "census2000"
+        },
+        "end": {
+          "series": "census2010"
+        },
+        "permit_years": [
+          2000,
+          2009
+        ]
+      },
+      "projection_permit_years": [
+        2007,
+        2009
+      ],
+      "conditional_permit_years": [
+        2010,
+        2019
+      ]
+    },
+    "targets": [
+      {
+        "step": 2,
+        "measure": "pop",
+        "source": "population",
+        "series": "census2020",
+        "date": "2020-04-01"
+      },
+      {
+        "step": 2,
+        "measure": "households",
+        "source": "households_base",
+        "series": "dhc_2020"
+      },
+      {
+        "step": 2,
+        "measure": "owners",
+        "source": "households_base",
+        "series": "dhc_2020"
+      },
+      {
+        "step": 2,
+        "measure": "renters",
+        "source": "households_base",
+        "series": "dhc_2020"
+      },
+      {
+        "step": 2,
+        "measure": "hu",
+        "source": "housing_units",
+        "series": "census2020",
+        "date": "2020-04-01"
+      }
+    ]
+  },
+  "model_config": {
+    "version": "0.1.0",
+    "geography": {
+      "exclude_states": [
+        "09",
+        "72"
+      ],
+      "recode": {
+        "46113": "46102",
+        "51515": "51019",
+        "02270": "02158"
+      }
+    },
+    "population": {
+      "sex_ratio_at_birth": 1.05,
+      "births_migration_factor": 0.5
+    },
+    "migration": {
+      "shrinkage_K": 100,
+      "min_survival_plus_migration": 0.0
+    },
+    "fertility": {
+      "shrinkage_K": 250
+    },
+    "households": {
+      "shrink_acs_rates": true
+    },
+    "vacancy": {
+      "target_owner": {
+        "low": 0.015,
+        "base": 0.02,
+        "high": 0.025
+      },
+      "target_renter": {
+        "low": 0.05,
+        "base": 0.06,
+        "high": 0.08
+      },
+      "other_vacant_available_share": 0.0
+    },
+    "supply": {
+      "shrinkage_K": 1000,
+      "bounds": [
+        -1.0,
+        3.0
+      ],
+      "review_range": [
+        0.5,
+        1.5
+      ]
+    },
+    "scenarios": {
+      "composite": {
+        "low": {
+          "migration": "low",
+          "headship": "low",
+          "vacancy": "low",
+          "supply": "high"
+        },
+        "base": {
+          "migration": "base",
+          "headship": "base",
+          "vacancy": "base",
+          "supply": "base"
+        },
+        "high": {
+          "migration": "high",
+          "headship": "high",
+          "vacancy": "high",
+          "supply": "low"
+        }
+      }
+    },
+    "validation": {
+      "size_class_breaks": [
+        10000,
+        50000,
+        250000
+      ],
+      "size_class_labels": [
+        "<10k",
+        "10k-50k",
+        "50k-250k",
+        "250k+"
+      ],
+      "growth_class_breaks": [
+        -0.1,
+        0.5
+      ],
+      "growth_class_labels": [
+        "declining",
+        "stable",
+        "growing"
+      ],
+      "epi_quantiles": [
+        0.1,
+        0.9
+      ]
+    },
+    "employment": {
+      "use_in_production": false
+    },
+    "income_bands": [
+      "le30",
+      "30_50",
+      "50_80",
+      "80_100",
+      "gt100"
+    ]
+  },
+  "inputs_sha256": {
+    "_checks.csv": "7a6bad918422eb5bfed8b987842ee8747b2d914d90109f19b51fee75a9940fc8",
+    "asfr.csv": "a3bfb9648d62ba64fec7e1fe727cce3ac01549bf9112ddfae90a971b714e6e82",
+    "births.csv": "72085fcca2c86bd035f9f5474c3ae305cff0a3549f6d6b6dfc708c6cfe8cd86f",
+    "chas.csv": "2fcb5fb1d5c4b45f23e490c1c65d115d6c51ec5756d5e67c2d383094ee1e1c0c",
+    "counties.csv": "64817461811d245e4873ebff37cc64b97e426f36c51dc2b8287a1216d373b99f",
+    "employment.csv": "b7fba3cdff3aa46a92b704dd3e18fcf3473855e03334626ec0bc77f3972e5334",
+    "households_base.csv": "abee7cbefce9d09798b6c33fa7de630b2cb39c92d886126317ec0cd2035ba9d5",
+    "housing_units.csv": "694986913f20b08abfa9d7b22b96c60af7fddce558f91f3f52484a02d22a138e",
+    "life_tables.csv": "1082411d7f10e9b96d248e37f8dcda7fe32bc981d727817b2d9b7c18d9a50149",
+    "permits.csv": "35f6bb6f658e9cd2a2ca853a21ad77b7839f91c59e2e1270c5e564e36c58b941",
+    "population.csv": "517ba757a9adf30df62dbb9cc55731bbacc60bc1960467038cbfe3c083788280",
+    "vacancy.csv": "6b29509d0826a8295a2b16a655c7de93ad9b3839a0724f2e030b5d5549ae8c11"
+  },
+  "counties_projected": 3123,
+  "counties_skipped": 11
+}

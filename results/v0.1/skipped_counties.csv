@@ -1,0 +1,24 @@
+run,geoid,reason
+A10,02013,window w00_05
+A10,02016,launch population; window w00_05; window w05_10
+A10,02060,launch population; window w00_05; window w05_10
+A10,02068,window w00_05
+A10,02282,launch population; window w00_05; window w05_10
+A10,08111,window w00_05
+A10,15005,launch population; window w00_05; window w05_10
+A10,48261,window w00_05
+A10,48269,launch population; window w00_05; window w05_10
+A10,48301,launch population; window w00_05; window w05_10
+A10,49009,launch population; window w05_10
+A5,02013,window w00_05
+A5,02016,window w00_05
+A5,02060,window w00_05; window w05_10
+A5,02063,window w00_05; window w05_10
+A5,02066,window w00_05; window w05_10
+A5,02068,window w00_05
+A5,02282,window w00_05; window w05_10
+A5,08111,window w00_05
+A5,15005,window w00_05; window w05_10
+A5,48261,window w00_05
+A5,48269,window w00_05
+A5,48301,window w00_05; window w05_10
